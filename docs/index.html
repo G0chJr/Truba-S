@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F5F5FA" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="После звонка" />
+    <title>После звонка</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./vault.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body class="locked">
+    <section id="gate" aria-labelledby="gate-title">
+      <div class="passcard">
+        <div class="appmark">
+          <img
+            src="./icon-192.png"
+            alt=""
+            width="62"
+            height="62"
+          /><span></span>
+        </div>
+        <h1 id="gate-title">После звонка</h1>
+        <div id="prompt" role="status">Введите код доступа</div>
+        <div id="pins" aria-hidden="true"></div>
+        <div id="pad" role="group" aria-label="Цифровая клавиатура"></div>
+        <button id="backup">Запасной код</button>
+        <noscript>Для входа нужен JavaScript.</noscript>
+      </div>
+    </section>
+    <div id="planner" hidden>
+      <header>
+        <div class="brand">
+          <img src="./icon-192.png" width="38" height="38" alt="" />После звонка
+        </div>
+        <div id="welcome" class="glass" hidden>
+          <button data-a="demo">Загрузить демо</button
+          ><button data-a="blank">Начать с нуля</button>
+        </div>
+        <button
+          class="round glass"
+          data-a="lock"
+          aria-label="Заблокировать"
+          title="Заблокировать"
+        ></button>
+        <button
+          class="round glass"
+          data-a="settings"
+          aria-label="Настройки"
+        ></button>
+      </header>
+      <main></main>
+      <div class="dock">
+        <nav class="glass" aria-label="Разделы"><div id="pill"></div></nav>
+        <button
+          class="glass"
+          id="plus"
+          data-a="plus"
+          aria-label="Добавить"
+        ></button>
+      </div>
+      <div id="toast" role="status" hidden></div>
+      <dialog aria-labelledby="heading"></dialog>
+    </div>
+  </body>
+</html>
