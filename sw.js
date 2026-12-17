@@ -1,46 +1,53 @@
-const prefix = "zvonok-" + self.registration.scope + "-";
-const cacheName = prefix + "3";
+'use strict';
+const version = 'rally-2.0.2';
+const scope = self.registration.scope;
+const prefix = 'neon-lap:' + scope + ':';
+const name = prefix + version;
 const files = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./vault.js",
-  "./dusk.svg",
-  "./study.svg",
-  "./manifest.webmanifest",
-  "./icon-180.png",
-  "./icon-192.png",
-  "./icon-512.png",
-];
-self.addEventListener("install", (event) =>
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files))),
-);
-self.addEventListener("activate", (event) =>
-  event.waitUntil(
-    (async () => {
-      for (const key of await caches.keys())
-        if (key.startsWith(prefix) && key !== cacheName)
-          await caches.delete(key);
-      await self.clients.claim();
-    })(),
-  ),
-);
-self.addEventListener("fetch", (event) => {
-  if (
-    event.request.method !== "GET" ||
-    !event.request.url.startsWith(self.registration.scope)
-  )
-    return;
-  event.respondWith(
-    (async () => {
-      const cache = await caches.open(cacheName);
-      return (
-        (await cache.match(event.request, { ignoreSearch: true })) ||
-        fetch(event.request)
-      );
-    })(),
-  );
+  'index.html', 'style.css', 'art.js', 'race.js', 'world.js', 'game.js', 'manifest.webmanifest',
+  'profiles.js', 'vendor/three.min.js',
+  'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'
+].map(file => new URL(file,scope).href);
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(name);
+    await cache.addAll(files.map(url => new Request(url,{cache:'reload'})));
+  })());
 });
 
+// Let existing tabs finish their races before switching to a new version.
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter(key => key.startsWith(prefix) && key !== name);
+    await Promise.all(old.map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
 
+self.addEventListener('message', event => {
+  if (event.data !== 'check-cache') return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(name);
+    const entries = await Promise.all(files.map(url => cache.match(url)));
+    if (entries.every(response => response && response.ok)) event.ports[0].postMessage('cached');
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  const key = url.href === scope ? files[0] : url.href;
+  if (!files.includes(key)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(name);
+    const hit = await cache.match(key);
+    if (hit) return hit;
+    const response = await fetch(request);
+    if (response.ok) await cache.put(key,response.clone());
+    return response;
+  })());
+});
