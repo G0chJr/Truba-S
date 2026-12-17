@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#17262c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Перевал 96">
+  <title>Перевал 96 · Горное ралли 2.0</title>
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./art.js"></script>
+  <script defer src="./race.js"></script>
+  <script defer src="./profiles.js"></script>
+  <script defer src="./world.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main id="game" data-mode="home">
+    <canvas id="view" aria-label="Горная трасса и машины ралли"></canvas>
+    <div id="safe">
+      <section id="home">
+        <header>
+          <div class="brand"><svg viewBox="0 0 42 21"><path d="M1 19 14 4l5 6 6-8 15 17H28l-4-5-4 5H10l5-6" /></svg>Горное ралли</div>
+          <h1>ПЕРЕВАЛ <em>96</em></h1>
+          <div class="band"></div>
+        </header>
+        <nav>
+          <button class="primary" id="race"><svg viewBox="0 0 26 26"><path d="M4 23V4c6-4 12 4 19 0v13c-7 4-13-4-19 0"/><path class="fill" d="M5 4h5v5H5zm9 2h5v5h-5zM9 10h5v5H9zm10 1h4v5h-4z"/></svg>Гонка<span>»</span></button>
+          <button class="secondary" id="trial"><svg viewBox="0 0 26 26"><circle cx="13" cy="15" r="9"/><path d="M13 2v3M10 2h6m4 6 2-2m-9 5v4l4 2"/></svg>На время<span>»</span></button>
+          <div class="row">
+            <button id="records"><svg viewBox="0 0 24 24"><path d="M6 3h12c0 8-2 12-6 12S6 11 6 3ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v6m-5 0h10"/></svg>Рекорды</button>
+            <button id="settings"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/><path class="fill" d="M6 2h4v6H6zm8 7h4v6h-4zM7 16h4v6H7z"/></svg>Настройки</button>
+          </div>
+        </nav>
+        <footer><span id="offline" hidden>Готово к игре офлайн</span><b>V 2.0</b></footer>
+      </section>
+      <section id="hud">
+        <div class="instruments">
+          <div><small id="rankTitle">Место</small><strong id="place"></strong></div>
+          <div><small>Время</small><strong id="timer">00:00.000</strong></div>
+          <button id="pause" aria-label="Пауза">Ⅱ</button>
+        </div>
+        <div class="progress"><div id="bar"></div></div>
+        <canvas id="map" width="260" height="250" aria-label="Миникарта"></canvas>
+        <button id="quick" aria-label="Начать заново">↻</button>
+        <div id="turn"></div>
+        <div id="pace"><strong id="speed">0</strong> км/ч</div>
+        <div id="pad">
+          <button data-key="left" aria-label="Влево">‹</button>
+          <button data-key="right" aria-label="Вправо">›</button>
+          <button data-key="brake">Тормоз</button>
+          <button data-key="hand">Ручник</button>
+          <button data-key="gas">Газ</button>
+        </div>
+        <div id="help">A / D &nbsp; Руль　 S &nbsp; Тормоз　 Пробел &nbsp; Ручник　 R &nbsp; Заново</div>
+      </section>
+      <div id="count" aria-live="polite"></div>
+      <button id="skip">Пропустить »</button>
+      <section id="panel" hidden>
+        <div class="label" id="tag"></div>
+        <h2 id="heading"></h2>
+        <div id="result" hidden>
+          <strong id="time"></strong>
+          <p id="gap"></p><small id="message"></small>
+        </div>
+        <div id="recordsBox" hidden>
+          <p>Гонка <b id="raceBest"></b></p>
+          <p>На время <b id="trialBest"></b></p>
+          <p>Победы <b id="wins"></b></p>
+        </div>
+        <div id="preferences" hidden>
+          <label>Авторазгон<input type="checkbox" id="auto"></label>
+          <label>Звук<input type="checkbox" id="sound"></label>
+          <label>Призрак в режиме «На время»<input type="checkbox" id="ghost"></label>
+          <label>Уменьшение движения<input type="checkbox" id="reduce"></label>
+          <label>Чувствительность руля<input type="range" min="70" max="100" step="5" id="steering"></label>
+          <p>На ПК используй стрелки или WASD. Пробел включает ручник, R перезапускает заезд. На телефоне удерживай стрелку и нажимай ручник вторым пальцем.</p>
+        </div>
+        <button class="primary" id="resume">Продолжить</button>
+        <button class="primary" id="retry">Ещё заезд</button>
+        <button id="toggle"></button>
+        <button id="menu">В меню</button>
+      </section>
+      <div id="error" hidden>Не удалось запустить 3D. Включите аппаратное ускорение и WebGL в браузере.</div>
+    </div>
+  </main>
+</body>
+</html>
