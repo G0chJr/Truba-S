@@ -1,17 +1,24 @@
 {
-  "name": "Перевал 96 · Горное ралли",
-  "short_name": "Перевал 96",
-  "description": "Утреннее ралли на горной трассе с тремя соперниками и заездом на время",
+  "name": "После звонка",
+  "short_name": "После звонка",
   "lang": "ru",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#17262c",
-  "theme_color": "#17262c",
+  "theme_color": "#6757D9",
+  "background_color": "#F5F5FA",
   "icons": [
-    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
